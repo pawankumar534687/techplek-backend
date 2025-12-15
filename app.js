@@ -10,11 +10,17 @@ const app = express()
 
 
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://techplek.vercel.app"
+];
+
 app.use(cors({
-  origin: "http://localhost:5173",
-  methods: ["GET","POST","PUT","DELETE"],
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 app.use(express.json());       
 app.use(express.urlencoded({ extended: true }));
